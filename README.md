@@ -13,7 +13,7 @@ Viele Portale zeigen einen Monatspreis, in den der Neukundenbonus schon eingerec
 - nennt den Bonus separat, mit Bedingungen und Auszahlungszeitpunkt,
 - nimmt den örtlichen Grundversorger immer in den Vergleich auf,
 - bietet bei offenen Fragen eine fertige E-Mail an den Anbieter an, mit allen Fragen in einer Nachricht. Gesendet wird nur nach Ihrer Zustimmung,
-- vergleicht auf Wunsch mit Ihrem jetzigen Vertrag und sagt offen, wenn Bleiben günstiger ist,
+- vergleicht auf Wunsch mit Ihrem jetzigen Vertrag (ein Foto oder PDF von Vertrag oder Rechnung genügt) und sagt offen, wenn Bleiben günstiger ist,
 - fragt immer nur eine Sache auf einmal und wartet auf Ihre Antwort, mit Auswahlknöpfen, wenn die App das unterstützt,
 - hilft nach Ihrer Wahl weiter: mit dem Link zum Angebot oder beim Ausfüllen im Browser, und mit einer Zusammenfassung samt Widerrufsfrist. Bankdaten, Zustimmungen und die Bestellung bleiben bei Ihnen.
 
@@ -57,7 +57,7 @@ Many portals show a monthly price with the new-customer bonus already averaged i
 - lists the bonus on its own, with its conditions and payment date,
 - always includes the local default supplier (Grundversorger),
 - offers a ready-made email to the supplier when something is unclear, with all questions in one message. Nothing is sent without your approval,
-- compares with your current contract if you like, and says so plainly when staying is cheaper,
+- compares with your current contract if you like (a photo or PDF of the contract or bill is enough), and says so plainly when staying is cheaper,
 - asks only one thing at a time and waits for your answer, with buttons to choose from if the app supports them,
 - helps after you choose: with the link to the offer or by filling in the form in the browser, and with a summary that includes the withdrawal deadline. Bank details, consents and the order stay with you.
 
@@ -103,7 +103,7 @@ As of December 2026, with single comparisons: electricity for 12 and 24 months, 
 - تذكر المكافأة منفصلة مع شروطها وموعد دفعها.
 - تُدخل شركة التزويد الأساسية في المنطقة في كل مقارنة.
 - تعرض عليك رسالة جاهزة إلى الشركة إذا بقي أمر غير واضح، وتجمع فيها كل الأسئلة. ولا تُرسل شيئًا دون موافقتك.
-- تقارن العروض بعقدك الحالي إن أردت، وتخبرك بوضوح إذا كان البقاء عليه أرخص.
+- تقارن العروض بعقدك الحالي إن أردت (تكفي صورة من العقد أو الفاتورة، أو ملف PDF)، وتخبرك بوضوح إذا كان البقاء عليه أرخص.
 - تطرح عليك سؤالًا واحدًا في كل مرة، وتنتظر جوابك، مع أزرار للاختيار إذا كان التطبيق يدعمها.
 - تساعدك بعد الاختيار: برابط العرض أو بتعبئة النموذج في المتصفح، ثم بملخّص يتضمن آخر موعد للتراجع عن العقد. أما البيانات البنكية والموافقات والطلب النهائي فتبقى بيدك.
 

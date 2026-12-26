@@ -86,9 +86,10 @@ Read prices live and state the date. A supplier's general price sheet can differ
 
 ### Current supplier
 
-Ask this once per comparison, as one question the user can skip: "Who is your current supplier, and what do you pay there? If you don't know, we go on without it." The price per kWh and the Grundpreis from the bill or the last price letter are best, the monthly instalment (Abschlag) is enough for a rough idea. If electricity and gas are compared together, ask for both in this one question.
+Ask this once per comparison, as one question the user can skip: "Who is your current supplier, and what do you pay there? You can also upload a copy of the contract or the last bill, if you have one. If you don't know, we go on without it." The price per kWh and the Grundpreis from the bill or the last price letter are best, the monthly instalment (Abschlag) is enough for a rough idea. If electricity and gas are compared together, ask for both in this one question.
 
 - **When:** if other values are missing, ask it last, before reading the portals. If the user sent all the numbers at once, start comparing and ask it after the table. Skip it if they already said it.
+- **Copy of the contract or bill:** always optional. A photo or PDF is enough, one per contract for electricity and gas. Say briefly that name, address, meter number and bank details can be covered. If the question appears in a box that takes no files, say in it that the user can skip and attach the file in the chat. Then read only what the comparison needs: supplier, tariff, price per kWh, Grundpreis, instalment, yearly usage, end date and notice period. Do not repeat personal data from it. If something is unreadable, ask for that one value. If its yearly usage differs from the number the user gave, ask which one to use. If the prices may have changed since the document's date, say so.
 - **Price per kWh and Grundpreis known:** calculate the current contract with the same kWh and formulas, on the same tax basis, and give the difference to the recommended offer per month and per year. If the current contract is cheaper or practically equal, say so plainly and recommend staying.
 - **Only the instalment known:** call the difference rough. The supplier may have set the instalment for another usage, so do not promise savings or recommend staying from it alone. Say which two numbers from the bill would settle it.
 - **Unknown or skipped:** compare with the Grundversorgung, say so, and do not ask again before the user picks an offer.
@@ -123,7 +124,7 @@ Do not search the user's email, files or calendar for a contract or bill unless 
 
 ## Show
 
-Sort the table by contract length first: 12 months, then 24 months, then any other length, then tariffs without a minimum term. A tariff that runs to a fixed date and is not exactly 12 or 24 months counts as "any other length": put it below the 24-month offers, even when it is cheaper than some of them, and give it no 🟢. This keeps the lengths from being mixed up while reading. Within each length, sort strictly by the real monthly payment before bonus, lowest first, so the order matches the numbers. Only when two are equal to the cent does the lower Grundpreis go first. Closeness belongs in the recommendation, not in the order. Write the kWh, the postcode and the date in the line above the table.
+Sort the table by contract length first: 12 months, then 24 months, then any other length, then tariffs without a minimum term. Those, such as the Grundversorgung, always come last, even when they are cheaper than offers above them. Check the order once more before sending the table. A tariff that runs to a fixed date and is not exactly 12 or 24 months counts as "any other length": put it below the 24-month offers, even when it is cheaper than some of them, and give it no 🟢. This keeps the lengths from being mixed up while reading. Within each length, sort strictly by the real monthly payment before bonus, lowest first, so the order matches the numbers. Only when two are equal to the cent does the lower Grundpreis go first. Closeness belongs in the recommendation, not in the order. Write the kWh, the postcode and the date in the line above the table.
 
 **Source line, always, directly above the table:** say where the prices come from and how they were read, with links to the pages. Name each portal and the Grundversorger's page, the date, and the way: the browser on this computer, the browser on the user's linked computer (say this clearly when they may be writing from a phone), or offers the user pasted. Example: "Prices from Verivox and CHECK24, Grundversorger from its own site, read today in the browser on your computer." If you cannot tell which device the browser runs on, say only that a browser was used.
 
@@ -151,9 +152,17 @@ Marks, explained in one line under the table:
 
 Usage cost and Grundpreis stand in separate columns, followed by their sum, so the user can check the addition. Show all amounts with cents. The Grundpreis appears per month, as on the offer, and per year, as in the sum. The monthly Grundpreis is already part of the real monthly payment: say so once, so nobody adds it again.
 
-Below it, briefly:
+Keep the text under the table short, because the important part gets lost in long explanations. If electricity and gas are compared together, this holds for each table.
+
+**Always show:**
 
 - **Recommendation** by the rule, with the difference per month and per year from the current contract, or from the Grundversorgung if the current contract is unknown. If the best offers for 12 and 24 months differ, name both. Offers within about 10 euros a year are practically equal: among them, prefer the lower Grundpreis. Prefer another one only for a named reason, such as a meter fee or a stronger price guarantee, and give the price difference per year. If that reason is not confirmed yet, call the recommendation provisional and say what would change it.
+- **Two or three warnings,** one or two sentences each, only the ones that matter most for the decision. Anything that could change the winner comes first, such as an unclear tax cut or meter fee. A difference that is only rough, because just the instalment is known, belongs to the recommendation and does not count as a warning.
+- **Bonus of a recommended offer,** if there is one: amount, main condition and when it is paid, in one sentence.
+- **One closing line:** what was not opened or could not be read, and what else the user can ask about, such as contract terms, taxes, meter costs or other usage. This is a statement, not a second question.
+
+**Only when the user asks, or in short form when it is one of the warnings:**
+
 - **Tax basis:** which tax and levy level the prices use, and what changes per month if a temporary cut ends.
 - **Meter costs (electricity):** explain in plain words, since most people do not know this. Changing supplier does not change the meter. The local meter operator (Messstellenbetreiber) replaces old meters over time, whoever the supplier is. The question is only whether the yearly meter fee is already in the price or added to the bill. Say which applies to the recommended offers, and how much it could add per year. If the fee is larger than the gap between the top offers, say that it can change the winner. For a modern meter the legal maximum was 25 euros a year in December 2026; look up the current figure, and the one for smart meters, at the Bundesnetzagentur. Suggest checking which meter is installed now.
 - **Sensitivity:** the top two at about 10% less and 10% more usage, when that changes the winner.
@@ -161,7 +170,7 @@ Below it, briefly:
 - **Contract:** first term (Erstlaufzeit), notice period (Kündigungsfrist), price guarantee (Preisgarantie) and what the guarantee leaves out. "Eingeschränkt" means some price parts can still change.
 - **Not checked:** say what was not opened, such as the terms (AGB).
 
-The monthly payment is calculated from prices. The supplier sets the final Abschlag, and any difference is settled in the yearly bill. Say so once.
+The monthly payment is calculated from prices. The supplier sets the final Abschlag, and any difference is settled in the yearly bill. Say so once, in one short sentence.
 
 ### Closing question: go on with an offer?
 
@@ -193,7 +202,7 @@ When the answer arrives, update the table and say whether the recommendation cha
 
 Picking an offer is not yet an order. Go step by step:
 
-1. **Check the page again.** Open or link the exact offer and compare Arbeitspreis, Grundpreis, contract length and bonus with the table. The supplier's own site can show another price than the portal. If anything differs, show the difference and recalculate before going on. If a portal shows a lower monthly average than the calculated payment, name a reason such as a bonus or points only when the amounts add up (monthly gap x 12 = yearly discount). Otherwise say that the gap is unexplained and look in the price details. The real monthly payment does not change.
+1. **Check the page again.** Open or link the exact offer and compare Arbeitspreis, Grundpreis, contract length and bonus with the table. The supplier's own site can show another price than the portal. If anything differs, show the difference and recalculate before going on. Also give the details of this offer that were left out under the table: notice period, price guarantee and what it leaves out, bonus conditions, and which terms were not opened. If a portal shows a lower monthly average than the calculated payment, name a reason such as a bonus or points only when the amounts add up (monthly gap x 12 = yearly discount). Otherwise say that the gap is unexplained and look in the price details. The real monthly payment does not change.
 2. **Offer two ways in one message.** Give the link to the offer. If the portal has no lasting link, give the page and the few clicks to get there.
    - **The user continues alone:** they open the link, and Claude stays available for questions about any field. Do not ask for personal data in this case: skip step 3, and write "you enter this yourself" for it in the summary. Without a browser, ask the user to compare the prices on the page with the table before ordering.
    - **Claude continues in the browser:** Claude fills in the ordinary fields and asks when something is needed. Start only after the user says yes to this offer.
