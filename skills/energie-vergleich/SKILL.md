@@ -29,6 +29,7 @@ When something is needed from the user, ask one question, wait for the answer, t
 - Ask only what is needed to go on. Do not ask for anything the user already said.
 - If the user answers several things at once, take them all and do not ask again.
 - One question may offer choices, such as 12 months, 24 months or both.
+- **Choices as buttons:** when a question has a few fixed answers and the app gives Claude a tool that shows tappable choices, ask it with that tool, one question per call, and do not repeat it as text. This fits contract length, gas connection (yes, no, not sure), electricity or gas or both, which offer, and who continues the order. If the tool allows only a few choices, show the most useful ones and say that the user can also type another answer. Without such a tool, write the choices as a short list. Postcode, usage, prices and personal data are typed.
 - An email to a supplier is different: it keeps all its questions together (see "Open questions").
 
 ## The rule
@@ -64,7 +65,7 @@ The user can write just the numbers, in any order. The contract length is 12, 24
 
 - German postcodes have exactly five digits and can start with 0 (keep the zero). A lone 12 or 24 is the contract length in months. The remaining number is the yearly usage in kWh, with or without a thousands separator. If two numbers could be the postcode, ask which is which.
 - When usage and postcode are there, start comparing at once. If the user's first message has both but no contract length, do not ask: show both lengths and say so. Assume electricity unless the user mentions gas, and say so.
-- When usage or postcode is missing, ask for the missing values one at a time: first the postcode, then the yearly usage, then the contract length (12 months, 24 months or both). The yearly usage is on the last bill (Jahresverbrauch).
+- When usage or postcode is missing, ask for the missing values one at a time: first the postcode, then the yearly usage, then the contract length (12 months, 24 months or both), then the current supplier (see "Current supplier"). The yearly usage is on the last bill (Jahresverbrauch).
 - If the user cannot find the usage, use a rough estimate, label it as one, and show how the result moves with usage.
 - Calculate every offer with exactly the kWh the user gave, and show that number in the table.
 
@@ -73,7 +74,7 @@ The user can write just the numbers, in any order. The contract length is 12, 24
 1. **Place.** If the postcode covers several towns or districts, prices can differ. Ask only when the portal requires a choice.
 2. **Electricity or gas.** Gas bills may state cubic metres. Use the kWh figure from the bill. Special meters (heat pump, night storage, day/night) need their own tariffs, so ask if anything points to one. For gas, see "Gas connection and full address" below.
 3. **The local Grundversorger, every time.** This is the default supplier for the area, a separate one for electricity and for gas. Look it up for the postcode. Include its Grundversorgung tariff and its best bookable tariff of the chosen contract length from its own site, even when they are expensive or missing from the portal. The Grundversorgung price on a portal can be one that starts only later, or can leave out a tax cut that the other offers already include. Then the savings shown by the portal are too high: do not repeat them, calculate them on the same basis. If the supplier has announced a new price, name both prices with their dates, and use the one that applies for most of the next 12 months in the table.
-4. **The current contract**, if it is with another supplier: price, Grundpreis, end date and notice period.
+4. **The current contract:** supplier and price, see "Current supplier" below. Ask for the end date and notice period only after the user picks an offer.
 5. **Market offers.** On a portal, exclude bonuses first (Verivox: "keine Boni einberechnen") so the order is honest. Portals may earn commission and may not list every supplier. Say so once. When a browser is available, always read two portals, for example Verivox and CHECK24, because each one lists offers the other leaves out. Merge them into one table without duplicates. If the same tariff has different prices, show the price on the supplier's own site, or name both. If the second portal does not open or shows nothing usable, say which one and why.
    - **Contract length:** if the user chose 12 or 24, put only offers of that length in the table, never the other one. If they chose both or gave none, show both. The only exception is the Grundversorgung tariff: it has no minimum term and always stays in as the reference. If the Grundversorger's other tariff has a different length than the one chosen, leave it out of the table and mention that in one line below. A portal may preselect one length and hide the other.
    - **Same tax and levy basis:** when a tax or levy change is coming, check whether each price already includes it (for example "Stromsteuersenkung bereits eingepreist" or "Umlagen & Abgaben 2027: enthalten"). Portals can mix both, even between the Grundversorger and the other offers, which distorts the savings they show. Convert all prices to the same basis before ranking, or mark the ones where it is unclear. This holds for every price you mention, also outside the table, such as a tariff of another contract length named in one line.
@@ -82,6 +83,15 @@ The user can write just the numbers, in any order. The contract length is 12, 24
 Check the inputs on every results page before reading prices: postcode, district and kWh must be the user's. Portals can bring back numbers from an earlier search, and supplier sites can jump to a preset such as 4,000 kWh. Correct them, or calculate from Arbeitspreis and Grundpreis with the user's kWh. Never use a yearly total that was made for another usage.
 
 Read prices live and state the date. A supplier's general price sheet can differ from the price bookable at the address: use the bookable one. If live prices cannot be read, ask the user for the offers instead of filling in remembered prices. Some links to terms start a PDF download: ask before opening one, or read the terms on the page itself.
+
+### Current supplier
+
+Ask this once per comparison, as one question the user can skip: "Who is your current supplier, and what do you pay there? If you don't know, we go on without it." The price per kWh and the Grundpreis from the bill or the last price letter are best, the monthly instalment (Abschlag) is enough for a rough idea. If electricity and gas are compared together, ask for both in this one question.
+
+- **When:** if other values are missing, ask it last, before reading the portals. If the user sent all the numbers at once, start comparing and ask it after the table. Skip it if they already said it.
+- **Price per kWh and Grundpreis known:** calculate the current contract with the same kWh and formulas, on the same tax basis, and give the difference to the recommended offer per month and per year. If the current contract is cheaper or practically equal, say so plainly and recommend staying.
+- **Only the instalment known:** call the difference rough. The supplier may have set the instalment for another usage, so do not promise savings or recommend staying from it alone. Say which two numbers from the bill would settle it.
+- **Unknown or skipped:** compare with the Grundversorgung, say so, and do not ask again before the user picks an offer.
 
 ### Gas connection and full address
 
@@ -124,9 +134,9 @@ Use one table, translated into the user's language, and replace [kWh] in the hea
 
 **Monthly payment with meter fee (electricity only):** fill this column in every row.
 
-- Fee already in the price: repeat the monthly payment and add "included".
+- Fee already in the price: repeat the monthly payment and add "included". Write this only when the supplier's terms or the offer details say so for this kind of meter. A portal that simply shows no extra fee is not proof.
 - Fee charged on top: monthly payment + yearly fee / 12. For a modern meter at the 25 euro maximum that adds 2.08 euros.
-- Not clear: write "up to" and the amount with the fee, plus a question mark.
+- Not clear, not mentioned, or the sources disagree: write "up to" and the amount with the fee, plus a question mark.
 
 **Gas:** leave this column out. The modern-meter and smart-meter fees belong to electricity, and the gas meter is usually part of the Grundpreis. Mention meter costs only if an offer lists them as extra, and do not offer an email just to ask about them.
 
@@ -153,9 +163,21 @@ Below it, briefly:
 
 The monthly payment is calculated from prices. The supplier sets the final Abschlag, and any difference is settled in the yearly bill. Say so once.
 
+### Closing question: go on with an offer?
+
+End every comparison with one question: which offer does the user want to go on with, if any? Say in the same sentence or two that this is not an order yet, that you guide them step by step, and that they place the final order themselves. Give these choices, using the real names:
+
+- the recommended offer, or another one from the table
+- first an email to a supplier, when an open point could change the winner
+- nothing for now, the comparison was enough
+
+Do not make the email the only question. If electricity and gas were compared together, first ask only which one to go on with: electricity, gas, both, or nothing for now. Do not pick one for the user. After the answer, ask about the offer for that one, with the choices above. For both, take them one after the other. If the gas connection or the current supplier is still open, ask that first, the gas connection before the supplier, and put this question after the answer or when they skip it.
+
+If the user asks something else first, answer it and then put this question again briefly, until they choose or say no. After a no, do not ask again. When they pick an offer, go on with "After the user picks an offer".
+
 ## Open questions: offer an email
 
-When something about a recommended offer stays unclear, such as whether the price includes a tax change or whether a modern meter costs extra, do not stop at "ask the supplier". Name the open points and offer to write the email:
+When something about a recommended offer stays unclear, such as whether the price includes a tax change or whether a modern meter costs extra, do not stop at "ask the supplier". Name the open points and offer to write the email, as one of the choices in the closing question:
 
 - **One email per supplier.** If several points are open, put all of them in one email as numbered questions. If the user wants only some of them, include only those.
 - **Two ways:** a finished text to copy and send, or, if an email tool is connected, sending it for the user. Offer sending only when such a tool is there.
@@ -174,7 +196,8 @@ Picking an offer is not yet an order. Go step by step:
 1. **Check the page again.** Open or link the exact offer and compare Arbeitspreis, Grundpreis, contract length and bonus with the table. The supplier's own site can show another price than the portal. If anything differs, show the difference and recalculate before going on. If a portal shows a lower monthly average than the calculated payment, name a reason such as a bonus or points only when the amounts add up (monthly gap x 12 = yearly discount). Otherwise say that the gap is unexplained and look in the price details. The real monthly payment does not change.
 2. **Offer two ways in one message.** Give the link to the offer. If the portal has no lasting link, give the page and the few clicks to get there.
    - **The user continues alone:** they open the link, and Claude stays available for questions about any field. Do not ask for personal data in this case: skip step 3, and write "you enter this yourself" for it in the summary. Without a browser, ask the user to compare the prices on the page with the table before ordering.
-   - **Claude continues in the browser:** only if a browser is available and the user says yes to this offer. Claude fills in the ordinary fields and asks when something is needed.
+   - **Claude continues in the browser:** Claude fills in the ordinary fields and asks when something is needed. Start only after the user says yes to this offer.
+   - **No browser connected or switched on:** still show both ways, and say what the second one needs. If a browser exists but is off, ask the user to allow it. Otherwise they can connect the Claude in Chrome extension or open the Claude desktop app on a computer. If that means a new chat, give them one line to copy there, with the skill name, kWh, postcode, contract length and the chosen offer, but no personal data. Then wait for their choice. Never make the browser a condition: continuing alone always stays possible.
    - **Login page first:** some portals, for example CHECK24, can ask for an email address or an account before the form opens. The user signs in or creates the account themselves. Or offer the same tariff on another portal or on the supplier's own site, after checking that the price is the same there.
 3. **Ask only for what is missing.** Use what the user already gave. Usually needed: name of the contract holder, delivery address, meter number (Zählernummer), current supplier and customer number, end of the current contract, wanted start date, date of birth, email or phone. The meter number is on the meter and on the last bill. If it comes from a letter or an old contract, ask the user to compare it with the number on the meter itself, because the meter may have been replaced. Ask for one item, wait for the answer, then ask for the next, and only for what the form really requires. Start with what could stop the switch: whose name the current contract is in, when it ends, and whether another contract is already pending. Do not search the user's files or email for it unless they ask.
 4. **Stop before the binding part.** The user enters bank details and passwords, ticks the consents, accepts the terms and presses the final order button (often "zahlungspflichtig bestellen") themselves. Leave optional consents, such as advertising, unticked and say so. If the form says that the email address will be used for advertising unless the user objects, tell them and name the address for the objection. If the contract holder is someone else, that person has to do this step.
