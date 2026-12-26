@@ -30,7 +30,7 @@ Die Tabelle zeigt die Verbrauchskosten pro Jahr und den Grundpreis pro Monat und
 
 **Im normalen Claude-Chat (Web oder Desktop):**
 
-1. `energie-vergleich.zip` aus diesem Projekt herunterladen, nicht entpacken.
+1. [`energie-vergleich.zip`](https://github.com/HST49/energie-vergleich-skill/releases/latest/download/energie-vergleich.zip) herunterladen, nicht entpacken.
 2. In Claude unter Settings > Capabilities die Option "Code execution and file creation" einschalten.
 3. In der Seitenleiste "Plugins" öffnen, dann "Add" und "Upload plugin" wählen und die ZIP-Datei hochladen. Steht dort noch "Customize": Skills > "+" > "+ Create skill" > "Upload a skill".
 4. Den Skill einschalten, einen neuen Chat öffnen und schreiben: `Nutze den Skill energie-vergleich: 3500 10115 12`
@@ -73,7 +73,7 @@ The table shows the yearly usage cost and the Grundpreis per month and per year 
 
 **In the normal Claude chat (web or desktop):**
 
-1. Download `energie-vergleich.zip` from this project. Do not unzip it.
+1. Download [`energie-vergleich.zip`](https://github.com/HST49/energie-vergleich-skill/releases/latest/download/energie-vergleich.zip). Do not unzip it.
 2. In Claude, turn on "Code execution and file creation" under Settings > Capabilities.
 3. Open "Plugins" in the sidebar, choose "Add", then "Upload plugin", and upload the ZIP file. If you still see "Customize": Skills > "+" > "+ Create skill" > "Upload a skill".
 4. Switch the skill on, open a new chat and write: `Use the energie-vergleich skill: 3500 10115 12`
@@ -120,13 +120,11 @@ As of December 2026, with single comparisons: electricity for 12 and 24 months, 
 
 ### طريقة تثبيت المهارة
 
-1. نزّل الملف التالي من هذا المشروع، ولا تفك ضغطه:
+1. نزّل الملف المضغوط من الرابط التالي، ولا تفك ضغطه:
 
 </div>
 
-```text
-energie-vergleich.zip
-```
+[energie-vergleich.zip](https://github.com/HST49/energie-vergleich-skill/releases/latest/download/energie-vergleich.zip)
 
 <div dir="rtl">
 
